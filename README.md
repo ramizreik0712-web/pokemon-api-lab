@@ -165,3 +165,53 @@ JSON strings can be converted back into objects.
 
 - The raw JSON output was very long.
 - Added a maximum height and scrolling using CSS.
+
+
+## Stage 05 - Fetch Multiple Pokemon
+
+### Implementation
+
+- Created a global array named pokemons.
+- Created the fetchPokemonList() function.
+- Connected the Load 20 Pokemon button.
+- Used map() to create an array of Promises.
+- Used Promise.all() to fetch Pokemon details.
+- Normalized all 20 Pokemon.
+- Displayed the data using console.table().
+- Created an HTML table with Pokemon details.
+- Added CSS styling to the table.
+
+### Functions
+
+- fetchPokemonList(): Fetches a list of 20 Pokemon.
+- normalizePokemon(data): Converts raw data into
+  a smaller object.
+- displayPokemonTable(pokemons): Displays Pokemon
+  data in an HTML table.
+
+### Promise.all()
+
+Promise.all() waits for all Promises to succeed.
+It returns the results in their original order,
+regardless of which request finishes first.
+
+If one Promise fails, Promise.all() rejects
+and the error is handled by catch().
+
+### Tests
+
+- Fetching 20 Pokemon names and URLs - Passed.
+- Fetching full Pokemon details - Passed.
+- Normalizing 20 Pokemon - Passed.
+- Console table display - Passed.
+- HTML table display - Passed.
+- Pokemon images display - Passed.
+- Table CSS styling - Passed.
+
+### Problems and Solutions
+
+- The first API request returned only names and URLs.
+- Used Promise.all() to fetch the full details.
+
+- The HTML table was not styled.
+- Added CSS for borders, spacing and colors.

@@ -51,3 +51,39 @@ pre {
     overflow: auto;
     font-size: 14px;
 }
+
+#results {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background-color: #263b59;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f4f6f9;
+}
+
+tbody tr:hover {
+    background-color: #e8f0fe;
+}
+
+td img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}

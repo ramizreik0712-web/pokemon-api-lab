@@ -1,3 +1,4 @@
+let pokemons = [];
 function fetchPokemon(nameOrId) {
     return fetch(`https://pokeapi.co/api/v2/pokemon/${nameOrId}`)
         .then(response => {
@@ -73,4 +74,85 @@ function normalizePokemon(data) {
         speed: data.stats[5].base_stat,
         image: data.sprites.front_default
     };
+}
+
+function fetchPokemonList() {
+    return fetch("https://pokeapi.co/api/v2/pokemon?limit=20")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to load Pokemon list");
+            }
+
+            return response.json();
+        });
+}
+
+const loadAllBtn = document.getElementById("loadAllBtn");
+
+loadAllBtn.addEventListener("click", function () {
+    fetchPokemonList()
+        .then(data => {
+            const promises = data.results.map(pokemon => {
+                return fetch(pokemon.url)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error("Failed to load Pokemon");
+                        }
+
+                        return response.json();
+                    });
+            });
+
+            return Promise.all(promises);
+        })
+        .then(data => {
+            pokemons = data.map(pokemon => normalizePokemon(pokemon));
+
+            console.table(pokemons);
+
+            displayPokemonTable(pokemons);
+        })
+        .catch(error => {
+            console.error(error.message);
+        });
+});
+
+function displayPokemonTable(pokemons) {
+    const results = document.getElementById("results");
+
+    let html = `
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Image</th>
+                    <th>Types</th>
+                    <th>HP</th>
+                    <th>Attack</th>
+                    <th>Defense</th>
+                    <th>Speed</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    pokemons.forEach(pokemon => {
+        html += `
+            <tr>
+                <td>${pokemon.id}</td>
+                <td>${pokemon.name}</td>
+                <td><img src="${pokemon.image}" alt="${pokemon.name}"></td>
+                <td>${pokemon.types.join(", ")}</td>
+                <td>${pokemon.hp}</td>
+                <td>${pokemon.attack}</td>
+                <td>${pokemon.defense}</td>
+                <td>${pokemon.speed}</td>
+            </tr>
+        `;
+    });
+
+    html += "</tbody></table>";
+
+    results.innerHTML = html;
 }
