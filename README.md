@@ -123,3 +123,45 @@ results 21 to 30.
 - Used innerHTML to display the data on the page.
 - Error messages were initially displayed in the console.
 - Used textContent to display errors to the user.
+
+## Stage 04 - JSON Transformation
+
+### Implementation
+
+- Created the normalizePokemon(data) function.
+- Transformed the original data into a smaller object.
+- Used map() to extract Pokemon types.
+- Displayed raw and normalized JSON using pre elements.
+- Added CSS styling and scrolling for JSON output.
+- Practiced JSON.stringify() and JSON.parse().
+- Practiced Object.keys() and Object.values().
+
+### Functions
+
+- normalizePokemon(data): Returns a new object
+  containing only the required Pokemon fields.
+- JSON.stringify(): Converts an object to a JSON string.
+- JSON.parse(): Converts a JSON string to an object.
+- Object.keys(): Returns an array of object keys.
+- Object.values(): Returns an array of object values.
+
+### Object vs JSON String
+
+A JavaScript object contains properties and values.
+A JSON string is a text representation of data.
+JSON strings can be converted back into objects.
+
+### Tests
+
+- Pokemon normalization - Passed.
+- Raw JSON display - Passed.
+- Normalized JSON display - Passed.
+- JSON.stringify() - Passed.
+- JSON.parse() - Passed.
+- Object.keys() - Passed.
+- Object.values() - Passed.
+
+### Problems and Solutions
+
+- The raw JSON output was very long.
+- Added a maximum height and scrolling using CSS.
