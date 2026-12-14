@@ -1,0 +1,1 @@
+console.log("Pokemon API Lab is ready!");
