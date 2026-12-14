@@ -87,3 +87,39 @@ results 21 to 30.
 
 - The Pikachu endpoint was initially blocked.
 - Opening the original URL manually solved the problem.
+
+## Stage 03 - Fetch Single Pokemon
+
+### Implementation
+
+- Created the fetchPokemon(nameOrId) function.
+- Used fetch(), then() and catch().
+- Checked response.ok before parsing JSON.
+- Connected the Search button to the input field.
+- Created the displayPokemon(data) function.
+- Displayed Pokemon name, ID, image, types and stats.
+- Displayed error messages on the page.
+
+### Functions
+
+- fetchPokemon(nameOrId): Fetches Pokemon data
+  by name or ID and returns a Promise.
+
+- displayPokemon(data): Displays Pokemon details
+  inside the HTML page.
+
+### Tests
+
+- Search by name: pikachu - Passed.
+- Search by name: charmander - Passed.
+- Search by name: squirtle - Passed.
+- Search by ID: 25 - Passed.
+- Invalid name: abcxyz - Passed.
+- Error message displayed on the page - Passed.
+
+### Problems and Solutions
+
+- Initially, Pokemon data was displayed only in the console.
+- Used innerHTML to display the data on the page.
+- Error messages were initially displayed in the console.
+- Used textContent to display errors to the user.
