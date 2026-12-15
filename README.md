@@ -254,3 +254,47 @@ and the error is handled by catch().
 
 - An empty array could leave the gallery blank.
 - Added a "No Pokemon found" message.
+
+
+## Stage 06 - Array Exercises
+
+### Implementation
+
+Implemented 12 array operations using JavaScript. Each operation has a separate function and button. The results are displayed on the page.
+
+### Functions
+
+- `getPokemonNames()` - returns Pokemon names using map.
+- `filterByAttack()` - filters Pokemon with attack greater than 60.
+- `filterFirePokemons()` - finds Fire Pokemon using filter and includes.
+- `findPokemonById()` - finds a Pokemon by ID.
+- `sortByName()` - sorts Pokemon by name.
+- `sortByAttack()` - sorts Pokemon by attack in descending order.
+- `getAverageHP()` - calculates average HP using reduce.
+- `getTotalAttack()` - calculates total attack using reduce.
+- `getMaxAttackPokemon()` - finds the Pokemon with the highest attack.
+- `hasHighHP()` - checks if any Pokemon has HP greater than 100.
+- `allHavePositiveHP()` - checks if all Pokemon have positive HP.
+- `getUniqueTypes()` - returns unique Pokemon types using Set.
+
+### Tests
+
+- Pokemon names: 20 names.
+- Attack greater than 60: 9 Pokemon.
+- Fire Pokemon: 3 Pokemon.
+- Find by ID 6: Charizard.
+- Sorting by name and attack: passed.
+- Average HP: 55.90.
+- Total attack: 1154.
+- Highest attack: Beedrill (90).
+- HP greater than 100: false.
+- All HP positive: true.
+- Unique types: grass, poison, fire, flying, water, bug, normal.
+- Original array: 20 Pokemon in their original order.
+- No JavaScript errors.
+
+### Problems and Solutions
+
+- The sort method changes the original array. I used the spread operator to create a copy before sorting.
+- Some Pokemon have multiple types. I used Set to collect unique types without duplicates.
+- The table and gallery are updated after filtering and sorting.

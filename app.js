@@ -185,3 +185,223 @@ function renderPokemons(pokemons) {
         gallery.appendChild(card);
     });
 }
+
+function getPokemonNames(pokemons) {
+    return pokemons.map(pokemon => pokemon.name);
+}
+
+const mapNamesBtn = document.getElementById("mapNamesBtn");
+
+mapNamesBtn.addEventListener("click", function () {
+    const names = getPokemonNames(pokemons);
+
+    document.getElementById("arrayResults").textContent =
+        names.join(", ");
+});
+
+function filterByAttack(pokemons) {
+    return pokemons.filter(pokemon => pokemon.attack > 60);
+}
+
+const filterAttackBtn = document.getElementById("filterAttackBtn");
+
+filterAttackBtn.addEventListener("click", function () {
+    const filtered = filterByAttack(pokemons);
+
+    document.getElementById("arrayResults").textContent =
+        "Found " + filtered.length + " Pokemon";
+
+    displayPokemonTable(filtered);
+
+    renderPokemons(filtered);
+});
+
+function filterFirePokemons(pokemons) {
+    return pokemons.filter(pokemon => pokemon.types.includes("fire"));
+}
+
+const filterFireBtn = document.getElementById("filterFireBtn");
+
+filterFireBtn.addEventListener("click", function () {
+    const filtered = filterFirePokemons(pokemons);
+
+    document.getElementById("arrayResults").textContent =
+        "Found " + filtered.length + " Pokemon";
+
+    displayPokemonTable(filtered);
+
+    renderPokemons(filtered);
+});
+
+function findPokemonById(pokemons, id) {
+    return pokemons.find(pokemon => pokemon.id === id);
+}
+
+
+const findIdInput = document.getElementById("findIdInput");
+const findIdBtn = document.getElementById("findIdBtn");
+
+findIdBtn.addEventListener("click", function () {
+    const id = Number(findIdInput.value);
+
+    const pokemon = findPokemonById(pokemons, id);
+
+    if (pokemon) {
+        document.getElementById("arrayResults").textContent =
+            "Found: " + pokemon.name;
+
+        displayPokemonTable([pokemon]);
+        renderPokemons([pokemon]);
+    } else {
+        document.getElementById("arrayResults").textContent =
+            "Pokemon not found.";
+
+        displayPokemonTable([]);
+        renderPokemons([]);
+    }
+});
+
+function sortByName(pokemons) {
+    return [...pokemons].sort(
+        (a, b) => a.name.localeCompare(b.name)
+    );
+}
+
+function sortByAttack(pokemons) {
+    return [...pokemons].sort(
+        (a, b) => b.attack - a.attack
+    );
+}
+
+const sortNameBtn = document.getElementById("sortNameBtn");
+const sortAttackBtn = document.getElementById("sortAttackBtn");
+
+sortNameBtn.addEventListener("click", function () {
+    const sorted = sortByName(pokemons);
+
+    document.getElementById("arrayResults").textContent =
+        "Sorted by name";
+
+    displayPokemonTable(sorted);
+    renderPokemons(sorted);
+});
+
+sortAttackBtn.addEventListener("click", function () {
+    const sorted = sortByAttack(pokemons);
+
+    document.getElementById("arrayResults").textContent =
+        "Sorted by attack";
+
+    displayPokemonTable(sorted);
+    renderPokemons(sorted);
+});
+
+function getAverageHP(pokemons) {
+    if (pokemons.length === 0) {
+        return 0;
+    }
+
+    const totalHP = pokemons.reduce(
+        (total, pokemon) => total + pokemon.hp, 0
+    );
+
+    return totalHP / pokemons.length;
+}
+
+const averageHPBtn = document.getElementById("averageHPBtn");
+
+averageHPBtn.addEventListener("click", function () {
+    const average = getAverageHP(pokemons);
+
+    document.getElementById("arrayResults").textContent =
+        "Average HP: " + average.toFixed(2);
+});
+
+function getTotalAttack(pokemons) {
+    return pokemons.reduce(
+        (total, pokemon) => total + pokemon.attack, 0
+    );
+}
+
+const totalAttackBtn = document.getElementById("totalAttackBtn");
+
+totalAttackBtn.addEventListener("click", function () {
+    const total = getTotalAttack(pokemons);
+
+    document.getElementById("arrayResults").textContent =
+        "Total Attack: " + total;
+});
+
+function getMaxAttackPokemon(pokemons) {
+    if (pokemons.length === 0) {
+        return null;
+    }
+
+    return pokemons.reduce((max, pokemon) => {
+        if (pokemon.attack > max.attack) {
+            return pokemon;
+        }
+
+        return max;
+    }, pokemons[0]);
+}
+
+const maxAttackBtn = document.getElementById("maxAttackBtn");
+
+maxAttackBtn.addEventListener("click", function () {
+    const pokemon = getMaxAttackPokemon(pokemons);
+
+    if (pokemon) {
+        document.getElementById("arrayResults").textContent =
+            "Highest Attack: " + pokemon.name + " (" + pokemon.attack + ")";
+    } else {
+        document.getElementById("arrayResults").textContent =
+            "No Pokemon found.";
+    }
+});
+
+function hasHighHP(pokemons) {
+    return pokemons.some(pokemon => pokemon.hp > 100);
+}
+const highHPBtn = document.getElementById("highHPBtn");
+
+highHPBtn.addEventListener("click", function () {
+    const result = hasHighHP(pokemons);
+
+    document.getElementById("arrayResults").textContent =
+        "Any Pokemon with HP > 100? " + result;
+});
+
+function allHavePositiveHP(pokemons) {
+    return pokemons.every(pokemon => pokemon.hp > 0);
+}
+
+const positiveHPBtn = document.getElementById("positiveHPBtn");
+
+positiveHPBtn.addEventListener("click", function () {
+    const result = allHavePositiveHP(pokemons);
+
+    document.getElementById("arrayResults").textContent =
+        "All Pokemon have positive HP? " + result;
+});
+
+function getUniqueTypes(pokemons) {
+    const types = new Set();
+
+    pokemons.forEach(pokemon => {
+        pokemon.types.forEach(type => {
+            types.add(type);
+        });
+    });
+
+    return [...types];
+}
+
+const uniqueTypesBtn = document.getElementById("uniqueTypesBtn");
+
+uniqueTypesBtn.addEventListener("click", function () {
+    const types = getUniqueTypes(pokemons);
+
+    document.getElementById("arrayResults").textContent =
+        "Unique Types: " + types.join(", ");
+});
