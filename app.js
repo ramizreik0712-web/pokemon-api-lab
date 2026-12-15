@@ -111,6 +111,8 @@ loadAllBtn.addEventListener("click", function () {
             console.table(pokemons);
 
             displayPokemonTable(pokemons);
+            renderPokemons(pokemons);
+
         })
         .catch(error => {
             console.error(error.message);
@@ -155,4 +157,31 @@ function displayPokemonTable(pokemons) {
     html += "</tbody></table>";
 
     results.innerHTML = html;
+}
+
+function renderPokemons(pokemons) {
+    const gallery = document.getElementById("pokemonGallery");
+
+    gallery.innerHTML = "";
+    if (pokemons.length === 0) {
+        gallery.textContent = "No Pokemon found.";
+        return;
+    }
+
+    pokemons.forEach(pokemon => {
+        const card = document.createElement("div");
+
+        card.classList.add("pokemon-card");
+
+        card.innerHTML = `
+            <img src="${pokemon.image}" alt="${pokemon.name}">
+            <h3>${pokemon.name}</h3>
+            <p>ID: ${pokemon.id}</p>
+            <p>Types: ${pokemon.types.join(", ")}</p>
+            <p>HP: ${pokemon.hp}</p>
+            <p>Attack: ${pokemon.attack}</p>
+        `;
+
+        gallery.appendChild(card);
+    });
 }

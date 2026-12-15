@@ -215,3 +215,42 @@ and the error is handled by catch().
 
 - The HTML table was not styled.
 - Added CSS for borders, spacing and colors.
+
+## Stage 05a - Render Pokemon Cards
+
+### Implementation
+
+- Added a Pokemon Gallery section in HTML.
+- Created the renderPokemons(pokemons) function.
+- Used document.createElement() to create cards.
+- Used classList.add() to assign CSS classes.
+- Used appendChild() to add cards to the DOM.
+- Designed the gallery using CSS Grid.
+- Added a message for an empty array.
+- Cleared the gallery before each rendering.
+
+### Functions
+
+- renderPokemons(pokemons): Creates and displays
+  Pokemon cards dynamically from an array.
+
+### Tests
+
+- Pokemon cards display - Passed.
+- Pokemon images and details - Passed.
+- Empty array message - Passed.
+- Restoring the original gallery - Passed.
+- Duplicate prevention - Passed.
+- Responsive desktop layout - Passed.
+- Responsive mobile layout - Passed.
+
+### Problems and Solutions
+
+- Cards initially appeared without styling.
+- Used CSS Grid to organize the cards.
+
+- Repeated rendering could create duplicate cards.
+- Cleared the gallery before each rendering.
+
+- An empty array could leave the gallery blank.
+- Added a "No Pokemon found" message.
